@@ -20,6 +20,14 @@ footer{padding:28px 0;color:#9fb9dd;border-top:1px solid #24466e}@media(max-widt
 </style></head><body>
 <header><div class="wrap"><h1>Levelup <span>Opportunities</span></h1>
 <p class="sub">Scholarships, grants, hackathons &amp; AI credits, travel &amp; work, competitions, acting auditions, voice-over and authentic remote work — checked for a Nigerian applicant. Official links open in a new tab; Copy address always works.</p>
+<div style="margin-top:18px;background:#fff;color:#071426;border-radius:16px;padding:16px">
+<b>Open this site externally / in your preferred browser</b>
+<p style="margin:8px 0;line-height:1.5">Tap <b>Open externally</b> to open in a new tab, or <b>Copy link</b> then paste it into Chrome, Safari, Firefox, Edge or any browser you prefer. On phone: copy, open your browser app, tap address bar, paste, Go. To make it default: Android Settings &gt; Apps &gt; Default apps &gt; Browser app. iPhone Settings &gt; your browser &gt; Default Browser App.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn visit" href="https://techypastor.github.io/levelup-opportunities/" target="_blank" rel="noopener noreferrer">Open externally ↗</a>
+<button class="copy" id="copySite" type="button">Copy link</button>
+<span class="url" style="align-self:center;color:#24466e">techypastor.github.io/levelup-opportunities</span>
+</div><p id="copySiteMsg" style="margin:8px 0 0;font-weight:700"></p></div>
 <div class="stats"><span class="pill"><b id="total"></b> opportunities</span><span class="pill">Nigeria · Africa · UK · USA · Asia · Global</span><span class="pill">Checked 30–31 Dec 2026</span></div></div></header>
 <div class="controls"><div class="wrap grid-controls">
 <input id="q" type="search" placeholder="Search opportunities…" aria-label="Search">
@@ -45,8 +53,8 @@ function render(){
  <h2>${esc(x.name)}</h2><div class="meta deadline">⏰ ${esc(x.deadlineLabel)}</div>
  <div class="meta"><b>Funding / reward:</b> ${esc(x.funding)}</div><div class="meta">${esc(x.notes)}</div>
  <div class="actions">
- <a class="btn visit" href="${esc(x.officialUrl)}" target="_blank" rel="noopener noreferrer">Visit Official Page ↗</a>
- <button class="copy" data-copy="${i}">Copy address</button>
+ <a class="btn visit" href="${esc(x.officialUrl)}" target="_blank" rel="noopener noreferrer">Open official externally ↗</a>
+ <button class="copy" data-copy="${i}">Copy official link</button>
  <button class="learn" data-learn="${i}">Learn More</button></div>
  <div class="url">${esc(x.officialUrl)}</div></article>`}).join('')||'<p>No matches. Clear search/filters.</p>';
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyUrl(DATA[b.dataset.copy].officialUrl,b));
@@ -61,10 +69,11 @@ function learn(x){
  <h3>Summary</h3><p>${esc(x.notes)}</p><h3>Nigerian eligibility</h3><p>${esc(x.eligibility)}</p>
  <h3>Funding / reward</h3><p>${esc(x.funding)}</p><h3>Next step</h3><p>${esc(x.nextCheck)}</p>
  <h3>Timeline</h3>${list(x.timeline)}<h3>Application checklist</h3>${list(x.checklist)}
- <div class="actions"><a class="btn visit" href="${esc(x.officialUrl)}" target="_blank" rel="noopener noreferrer">Visit Official Page ↗</a>
- <button class="copy" id="mcopy">Copy address</button></div><p class="url">${esc(x.officialUrl)}</p>
+ <div class="actions"><a class="btn visit" href="${esc(x.officialUrl)}" target="_blank" rel="noopener noreferrer">Open official externally ↗</a>
+ <button class="copy" id="mcopy">Copy official link</button></div><p class="url">${esc(x.officialUrl)}</p>
  <p class="meta">Source: ${esc(x.sourceName)} · Checked ${esc(x.checkedAt)}</p>`;
  $('dlg').showModal();$('mcopy').onclick=e=>copyUrl(x.officialUrl,e.target);
 }
 ['q','track','region','status'].forEach(id=>$(id).addEventListener('input',render));render();
+document.getElementById('copySite').onclick=async()=>{const u='https://techypastor.github.io/levelup-opportunities/';try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}document.getElementById('copySiteMsg').textContent='Copied — paste in your preferred browser';};
 </script></body></html>
